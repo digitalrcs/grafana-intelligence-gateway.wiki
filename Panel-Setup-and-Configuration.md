@@ -136,4 +136,4 @@ Start with manual analysis. Enable automatic analysis only after the provider, p
 | HTTPS Grafana cannot call HTTP LM Studio            | Browser mixed-content policy blocked the request.                | Put LM Studio behind local TLS or a backend proxy.                                                    |
 | No source data                                      | Dashboard data source is not connected or source panel is empty. | Re-select `-- Dashboard --`, choose the source panel, and inspect its data for the active time range. |
 
-See [Connecting Data from Other Panels](Connecting-Data-from-Other-Panels.md) for transformations, repeated panels, multiple frames, and query-inspector guidance.
+See [Connecting Data from Other Panels](Connecting-Data-from-Other-Panels) for transformations, repeated panels, multiple frames, and query-inspector guidance.
