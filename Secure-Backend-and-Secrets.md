@@ -4,6 +4,10 @@
 
 DigitalRCS provides the companion [`digitalrcs-intelligencegateway-datasource`](https://github.com/DigitalRCS/grafana-intelligence-gateway-datasource). Install it beside the panel, create an **Intelligence Gateway Secure AI** data-source instance, store the provider credential in Grafana `secureJsonData`, and select that instance under **AI provider > Secure AI data source**.
 
+The data source has its own [installation and operations wiki](https://github.com/digitalrcs/grafana-intelligence-gateway-datasource/wiki), including a credential-free reviewer environment and troubleshooting.
+
+![Secure data-source selection](https://raw.githubusercontent.com/digitalrcs/grafana-intelligence-gateway-datasource/main/src/img/panel-secure-datasource.png)
+
 The panel stores only the data-source UID, requested model, temperature, and output cap. Grafana resolves the instance server-side; the companion backend decrypts the credential, enforces administrator policy, calls the provider, and returns only the answer or sanitized error metadata.
 
 Direct browser modes remain available for local LM Studio and restricted temporary development keys. A key entered directly into panel options is part of dashboard JSON even though the field is masked.
@@ -42,15 +46,15 @@ Non-secret `jsonData`:
 }
 ```
 
-| Property | Purpose |
-| --- | --- |
-| `provider` | `openai`, `lmstudio`, or `custom` provider policy. |
-| `baseUrl` | Administrator-controlled provider base URL. Resource requests cannot replace it. |
-| `defaultModel` | Model used when a request does not override it. |
-| `timeoutSeconds` | Server-side provider deadline, from 1 to 600 seconds. |
-| `allowedModels` | Optional allow-list for panel-requested model IDs. |
-| `maxOutputTokens` | Administrator ceiling applied even when the panel omits its cap. |
-| `allowStreaming` | Whether the backend accepts streaming requests. The current panel secure mode is buffered. |
+| Property            | Purpose                                                                                                                                             |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provider`          | `openai`, `lmstudio`, or `custom` provider policy.                                                                                                  |
+| `baseUrl`           | Administrator-controlled provider base URL. Resource requests cannot replace it.                                                                    |
+| `defaultModel`      | Model used when a request does not override it.                                                                                                     |
+| `timeoutSeconds`    | Server-side provider deadline, from 1 to 600 seconds.                                                                                               |
+| `allowedModels`     | Optional allow-list for panel-requested model IDs.                                                                                                  |
+| `maxOutputTokens`   | Administrator ceiling applied even when the panel omits its cap.                                                                                    |
+| `allowStreaming`    | Whether the backend accepts streaming requests. The current panel secure mode is buffered.                                                          |
 | `allowInsecureHttp` | Explicit administrator override for HTTP provider URLs when organizational DNS/address locality cannot be classified reliably. Defaults to `false`. |
 
 Secret `secureJsonData`:
