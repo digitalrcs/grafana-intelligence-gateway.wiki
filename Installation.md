@@ -1,8 +1,8 @@
-> Public 1.2.0 candidate documentation; see [Public Edition](Public-Edition) for scope and release status.
+> Public 1.2.1 documentation; see [Public Edition](Public-Edition) for scope and release status.
 
 # Installation
 
-Public panel **1.2.0** requires **Grafana 11.6 or later** and **`digitalrcs-intelligencegateway-datasource` 1.1.0 or later**. Install the companion first. The optional Grafana LLM app has its own requirements: app 1.2.0 requires Grafana 13. The Current View Exporter plugin is not required for uploads.
+Public panel **1.2.1** requires **Grafana 11.6 or later** and **`digitalrcs-intelligencegateway-datasource` 1.1.0 or later**. Install the companion first. The optional Grafana LLM app has its own requirements: app 1.2.0 requires Grafana 13. The Current View Exporter plugin is not required for uploads.
 
 ## Development
 
@@ -20,7 +20,7 @@ npm run build
 docker compose up --build
 ```
 
-Open `http://localhost:3005`. The development Compose configuration mounts both unsigned plugins, starts a credential-free deterministic mock provider, and provisions **DEMO ONLY - Mock AI (no inference)**. The supplied default returns a fixed receipt: no model runs and no data or image analysis occurs. The TestData chart supplies synthetic rows, not an AI model. Follow the [two-phase walkthrough](Reviewer-Walkthrough) to create a separate real-provider instance, then select that instance and model under the panel's **AI provider** settings. Read the current AI connection label after switching; the introduction describes only the supplied default.
+Open http://localhost:3005. The starter dashboard has no AI connection selected. Configure a real Secure AI data source, then choose its model or Copilot alias in the panel. See [Panel setup](Panel-Setup-and-Configuration).
 
 ## Built artifact
 
@@ -33,3 +33,5 @@ When upgrading from 1.0.1, retain the secure AI instance and existing data-only 
 Private instances can be signed with `npm run sign -- --rootUrls https://grafana.example.com/`. Catalog releases must meet Grafana's publishing and signature criteria.
 
 If an old UI remains after a verified installation, use a full-page reload or a fresh private session to compare. Dashboard Refresh reloads data, not plugin code. For same-version local builds, follow [cache guidance](https://github.com/digitalrcs/grafana-intelligence-gateway/blob/main/docs/DEVELOPMENT.md#rebuilt-code-still-looks-unchanged); do not clear unrelated browser credentials or weaken server settings.
+
+[Download public 1.2.1](https://github.com/digitalrcs/grafana-intelligence-gateway/releases/tag/v1.2.1) · [Verified release and catalog status](https://github.com/digitalrcs/grafana-intelligence-gateway/wiki/Grafana-Compatibility-and-Certification)

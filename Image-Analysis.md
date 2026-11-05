@@ -1,8 +1,8 @@
-> Public 1.2.0 candidate documentation; see [Public Edition](Public-Edition) for scope and release status.
+> Public 1.2.1 documentation; see [Public Edition](Public-Edition) for scope and release status.
 
 # Image Analysis
 
-Use uploaded PNG/JPEG images as evidence for an Intelligence Gateway assessment. Public panel **1.2.0** requires secure companion **1.1.0 or later**; install the companion first and restart Grafana. Version 1.0.1 does not include image support. The Current View Exporter plugin does not need to be installed.
+Use uploaded PNG/JPEG images as evidence for an Intelligence Gateway assessment. Public panel **1.2.1** requires secure companion **1.1.0 or later**; install the companion first and restart Grafana. Version 1.0.1 does not include image support. The Current View Exporter plugin does not need to be installed.
 
 ## Choose the evidence
 
@@ -12,7 +12,7 @@ Use uploaded PNG/JPEG images as evidence for an Intelligence Gateway assessment.
 | Images only     | No query results or Dashboard source required.              | Turn **Include query data with images** off; preview images, select **Use images**, then **Analyze images**. |
 | Data and images | Connect the query results needed for precise values.        | Leave **Include query data with images** on; preview images, select **Use images**, then **Analyze images**. |
 
-Every mode requires **AI provider → Secure AI data source**. This setting selects the model connection and is separate from **Queries → Dashboard**, which shares measurements. Attaching images permits an images-only assessment even when **When no data arrives** is set to **Block**.
+Every mode requires **1. Connect AI → Secure AI data source**. This setting selects the model connection and is separate from **Queries → Dashboard**, which shares measurements. Attaching images permits an images-only assessment even when **When no data arrives** is set to **Block**.
 
 ## Upload, preview, and send
 
@@ -38,7 +38,7 @@ Use **Queries → Dashboard → Source panel** to share an existing panel's quer
 - Turn on **Enable image analysis** (`enableVision`, off by default) in the companion. Add the approved vision-capable model to both the normal model allow-list and **Allowed vision models** (`allowedVisionModels`). An enabled configuration with an empty vision list is rejected. Discovery and allow-list membership do not make a text-only model vision-capable.
 - OpenAI, LM Studio, Open WebUI, custom OpenAI-compatible Chat Completions, and the optional Grafana LLM app support structured image requests through their adapters. Actual model and parameter compatibility must be checked. Use the [provider guide](Configuration-AI-Providers) and perform an approved real-provider test with known visual facts.
 - The Grafana LLM option uses a dedicated Grafana service-account token in `secureJsonData.bearerToken`, not the user's SSO session. Its `base`/`large` aliases are configured in `grafana-llm-app`. App 1.2.0 requires Grafana 13 and has a two-minute upstream timeout.
-- Copilot Studio has a **Direct Line preview adapter** with server-side `secureJsonData.directLineSecret`, isolated conversations, bounded reply polling, and multipart image uploads. It is not corporate SSO, delegated Entra authentication, or app-only Direct-to-Engine access. See [Copilot Studio Notes](Copilot-Studio-Notes) for completion-contract and tenant prerequisites. Never disable agent authentication to make it work; mock tests are not live tenant validation.
+- Copilot Studio has a **Direct Line preview adapter** with server-side `secureJsonData.directLineSecret`, isolated conversations, bounded reply polling, and multipart image uploads. It is not corporate SSO, delegated Entra authentication, or app-only Direct-to-Engine access. See [Copilot Studio Notes](Copilot-Studio-Notes) for completion-contract and tenant prerequisites. Never disable agent authentication to make it work; Contract tests are not live tenant validation.
 - Limits: 8 images; 4 MiB decoded file size per image; 12 MiB combined; 4,096 pixels per side; 16 million pixels per image and 32 million combined; 18 MiB image-request JSON with non-image content still limited to 1 MiB. PNG/JPEG only. Providers can impose lower limits.
 - Uploads are rasterized to remove embedded metadata such as EXIF/GPS; JPEGs may be re-encoded. Sensitive content visible in the pixels is not automatically redacted.
 - Use synthetic or approved non-sensitive images. Dashboard viewing rights do not automatically permit sending screenshots to an AI provider. Provider retention policies apply after submission.
@@ -53,4 +53,4 @@ If controls still look unchanged after an upgrade, restart Grafana and fully rel
 
 See the [complete image-analysis guide](https://github.com/digitalrcs/grafana-intelligence-gateway/blob/main/docs/IMAGE_ANALYSIS.md) for the public workflow and validation boundaries.
 
-![Public candidate PNG/JPEG preview with synthetic charts](images/public-upload-preview.png)
+![PNG/JPEG preview with a real LM Studio connection and synthetic evidence](images/public-upload-preview.png)
